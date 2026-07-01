@@ -1,0 +1,18 @@
+name: Test IDEAM Access
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: IP de salida del runner
+        run: curl -s https://ifconfig.me
+
+      - name: Prueba de descarga IDEAM
+        run: |
+          curl -v -o test.nc \
+            "https://bart.ideam.gov.co/wrfideam/new_modelo/CPT/netcdf/PREC/ENSAMBLE_PREC_MENSUAL_08_2026.nc" \
+            2>&1 | tail -40
+          ls -la test.nc || echo "ARCHIVO NO DESCARGADO"
